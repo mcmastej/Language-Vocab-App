@@ -276,6 +276,7 @@ $("answerQuestionBtn").addEventListener("click",()=>startGrammarGame(1));
 $("grammarStack2Btn").addEventListener("click",()=>startGrammarGame(2));
 $("grammarStack3Btn").addEventListener("click",()=>startGrammarGame(3));
 $("grammarStack4Btn").addEventListener("click",()=>startGrammarGame(4));
+$("grammarStack5Btn").addEventListener("click",()=>startGrammarGame(5));
 $("startBtn").addEventListener("click",()=>startVocabGame());
 $("startBackBtn").addEventListener("click",()=>selectVocabStack(vocabStack));
 $("gameHomeBtn").addEventListener("click",goMainHome);

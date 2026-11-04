@@ -1,4 +1,4 @@
-# V9.2.1 Korean Memory Game
+# V9.3.0 Korean Memory Game
 
 Grammar restart after an incorrect answer now presents the most recently missed card first (Level 1), then randomly draws the other nine cards. This applies to both Grammar modes and all four stacks. Fresh starts from the menu and restarts after completion remain fully randomized. Other gameplay remains unchanged.
 
@@ -406,3 +406,6 @@ Grammar Stack 2: G010–G019, 10 new sentence cards. Both Grammar modes support 
 
 ## V9.2.1
 Added Grammar Stack 4 (G030–G039) with ten new Korean sentences, English translations, grammar breakdowns and 600×600 JPG images. Both Grammar modes support the new stack. All existing retry, replay, multiline input and error highlighting features are retained.
+
+## V9.3.0 — Grammar Stack 5
+Added G040–G049 with ten full Korean sentences, English meanings, grammatical breakdowns and dedicated 600×600 JPEG image cues. Both Grammar game modes include Stack 5. Existing Vocab, Alphabet, and Grammar Stack 1–4 gameplay and missed-card-first restart rules are preserved.

@@ -252,7 +252,7 @@ function renderGrammarDiff(user,expected){
 function grammarWrong(){clearTimers();grammarLocked=true;grammarMissedCard=currentGrammarCard;if(grammarMode!=="listening")hideGrammarStages();grammarFeedback.classList.remove("hidden");grammarFeedbackTitle.textContent="Incorrect";grammarStatus.textContent="Game over";grammarCorrectAnswer.textContent=currentGrammarCard.sentence;if(grammarMode==="speaking"){$("grammarUserAnswerReview").classList.remove("hidden");renderGrammarDiff(grammarAnswerInput.value,currentGrammarCard.sentence);}else{$("grammarUserAnswerReview").classList.add("hidden");}grammarCorrectAnswerBlock.classList.remove("hidden");$("grammarRestartWrongBtn").classList.remove("hidden");renderGrammarBreakdown(grammarMode==="listening"?grammarQuestionBreakdown:grammarAnswerBreakdown);if(grammarMode==="listening"){grammarQuestionBreakdownBtn.classList.remove("hidden");grammarQuestionBreakdownBtn.textContent="Breakdown sentence";$("grammarHearQuestionBtn").classList.remove("hidden")}else{grammarAnswerBreakdownBtn.classList.remove("hidden");grammarAnswerBreakdownBtn.textContent="Breakdown answer"}}
 function handleGrammarChoice(btn,card){if(grammarLocked)return;grammarLocked=true;$("grammarReplayBtn").disabled=true;speechSynthesis?.cancel();const buttons=[...$("grammarChoiceGrid").querySelectorAll(".image-choice")];buttons.forEach(b=>b.disabled=true);if(card===currentGrammarCard){btn.classList.add("correct-choice");grammarCorrect()}else{btn.classList.add("wrong-choice");buttons.find(b=>b.dataset.correct==="true")?.classList.add("correct-choice");timers.push(setTimeout(grammarWrong,450))}}
 function submitGrammarAnswer(){if(grammarLocked||!currentGrammarCard)return;if(normalizeGrammarAnswer(grammarAnswerInput.value)===normalizeGrammarAnswer(currentGrammarCard.sentence))grammarCorrect();else grammarWrong()}
-function finishGrammarGame(){clearTimers();speechSynthesis?.cancel();hideAllScreens();grammarComplete.classList.remove("hidden");subtitle.textContent=`Grammar · Stack ${grammarStackNumber} · Complete`}
+function finishGrammarGame(){clearTimers();speechSynthesis?.cancel();hideAllScreens();grammarComplete.classList.remove("hidden");$("grammarCompleteStack").textContent=`Grammar Stack ${grammarStackNumber}`;subtitle.textContent=`Grammar · Stack ${grammarStackNumber} · Complete`}
 function grammarBackToMenu(){clearTimers();speechSynthesis?.cancel();openGrammarMenu()}
 /* ---------- Navigation ---------- */
 $("vocabSectionBtn").addEventListener("click",openVocabMenu);
@@ -277,6 +277,7 @@ $("grammarStack2Btn").addEventListener("click",()=>startGrammarGame(2));
 $("grammarStack3Btn").addEventListener("click",()=>startGrammarGame(3));
 $("grammarStack4Btn").addEventListener("click",()=>startGrammarGame(4));
 $("grammarStack5Btn").addEventListener("click",()=>startGrammarGame(5));
+$("grammarStack6Btn").addEventListener("click",()=>startGrammarGame(6));
 $("startBtn").addEventListener("click",()=>startVocabGame());
 $("startBackBtn").addEventListener("click",()=>selectVocabStack(vocabStack));
 $("gameHomeBtn").addEventListener("click",goMainHome);

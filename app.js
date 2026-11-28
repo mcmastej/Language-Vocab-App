@@ -30,10 +30,19 @@ function normalize(s){
     .normalize("NFC")
     .replace(/[\s\p{P}\p{S}]+/gu,"");
 }
+// Accept the colloquial ending -구요 as the standard -고요, including
+// -더라구요/-더라고요 and -려구요/-려고요. Do not replace 구 elsewhere.
+// Preserve string offsets so the same rule can be used for error highlighting.
+function canonicalizeKoreanEnding(s){
+  return s.replace(/구(?=[\s\p{P}\p{S}]*요(?=$|[\s\p{P}\p{S}]))/gu,"고");
+}
+function normalizeKoreanAnswer(s){
+  return normalize(canonicalizeKoreanEnding(s.normalize("NFC")));
+}
 // Treat the conversational adverb 좀 and its full form 조금 as equivalent
 // only when they appear as standalone words; keep all other words exact.
 function normalizeGrammarAnswer(s){
-  return normalize(s.normalize("NFC").replace(/(^|[\s\p{P}\p{S}])(?:좀|조금)(?=$|[\s\p{P}\p{S}])/gu,"$1조금"));
+  return normalizeKoreanAnswer(s.normalize("NFC").replace(/(^|[\s\p{P}\p{S}])(?:좀|조금)(?=$|[\s\p{P}\p{S}])/gu,"$1조금"));
 }
 function speakKorean(text,onDone){
   if(!("speechSynthesis" in window)){if(onDone)onDone();return null}
@@ -234,8 +243,17 @@ grammarAnswerInput.addEventListener("input",resizeGrammarAnswer);
 // Diff by Korean syllable/codepoint, preserving punctuation and spaces visually.
 // First match exact shared spans via LCS; ignore punctuation and whitespace in comparisons.
 function grammarDiffTokens(s){
- const re=/[\p{L}\p{N}]/gu;const tokens=[];let m;
- while((m=re.exec(s))!==null)tokens.push({char:m[0],start:m.index,end:m.index+m[0].length});
+ // Use canonical comparison values, but retain offsets into the original text.
+ // Treat standalone 좀/조금 as one equivalent span, even on an incorrect answer.
+ const canonical=canonicalizeKoreanEnding(s),tokens=[],adverbs=new Map();
+ const standalone=/(^|[\s\p{P}\p{S}])(좀|조금)(?=$|[\s\p{P}\p{S}])/gu;
+ for(const m of canonical.matchAll(standalone))adverbs.set(m.index+m[1].length,m[2].length);
+ const re=/[\p{L}\p{N}]/gu;let m;
+ while((m=re.exec(canonical))!==null){
+   const len=adverbs.get(m.index);
+   if(len){tokens.push({char:"조금",start:m.index,end:m.index+len});re.lastIndex=m.index+len;}
+   else tokens.push({char:m[0],start:m.index,end:m.index+m[0].length});
+ }
  return tokens;
 }
 function renderGrammarDiff(user,expected){
@@ -290,7 +308,7 @@ translationBtn.addEventListener("click",()=>{
 });
 $("answerForm").addEventListener("submit",e=>{
   e.preventDefault();
-  normalize(answerInput.value)===normalize(currentWord.ko)?markSpeakingCorrect():markSpeakingWrong();
+  normalizeKoreanAnswer(answerInput.value)===normalizeKoreanAnswer(currentWord.ko)?markSpeakingCorrect():markSpeakingWrong();
 });
 
 $("grammarGameHomeBtn").addEventListener("click",goMainHome);

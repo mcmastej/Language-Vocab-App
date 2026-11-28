@@ -1,6 +1,6 @@
-# V9.4.0 Korean Memory Game
+# V9.4.1 Korean Memory Game
 
-Current release: 125 vocabulary words in five stacks and 60 grammar sentences in six stacks. Grammar Stack 6 is available in both modes. Grammar and Vocab retain missed-card-first retries; fresh starts and completion restarts remain randomized.
+Current release: accepts colloquial -구요 in place of standard -고요 in Grammar and Vocab Speaking/Writing, with equivalent endings excluded from Grammar error highlighting. 125 vocabulary words in five stacks and 60 grammar sentences in six stacks. Grammar Stack 6 is available in both modes. Grammar and Vocab retain missed-card-first retries; fresh starts and completion restarts remain randomized.
 
 # V9.1.3 Korean Memory Game
 
@@ -417,3 +417,11 @@ Added G040–G049 with ten full Korean sentences, English meanings, grammatical 
 - Corrected the Grammar completion message to display the actual completed stack number instead of always displaying Stack 1.
 - Retained all existing cards, image assets, gameplay rules and Vocab/Alphabet functionality.
 - For GitHub Pages, upload the files inside App-Files and Images to the same repository directory as index.html, as in previous releases.
+
+
+## V9.4.1 — Korean ending equivalence
+- Accepts standard -고요 and colloquial -구요 as equivalent in Grammar and Vocab typed or transcribed answers, including -더라고요/-더라구요 and -려고요/-려구요. The rule applies to endings, not arbitrary 구/고 substitutions.
+- Grammar error highlighting uses the same ending equivalence while preserving the original submitted text. Standalone 좀/조금 also no longer receive false highlights when another error is present.
+- Missing, extra, or incorrect content still fails validation; for G054, omitting 음식도 remains incorrect.
+- Standard Korean spelling, all 185 images, sentence data, Vocab and Alphabet data, and gameplay remain unchanged.
+- Visible footer updated to V9.4.1.

@@ -1,3 +1,15 @@
+# V12.1.0 Korean Memory Game — Contrastive listening across all six Grammar stacks
+
+Extends the tested V12.0.0 Stack 6 Reading/Listening format to Stacks 1–5. All six stacks now show the associated image while the original Korean sentence is spoken once, then the existing level-dependent blank interval, then four shuffled written sentences. Three curated distractors use one or two meaningful word or grammar changes. There is no Repeat Audio during answer selection. Incorrect-answer highlighting, corrective audio, breakdown, missed-card-first restart and ten-card progression are retained. The audio/image failure safeguards are retained for all six stacks.
+
+Adds 150 distractors (three each for G000–G049), preserving the original 30 for G050–G059. Each new set uses two independent contrasts, individually and in combination. All 60 original sentences and breakdowns, 185 images, Speaking/Writing, Alphabet, Vocab data and code remain unchanged. Vocab stays hidden. Device TTS remains unchanged.
+
+Configuration: `GRAMMAR_CONTRASTIVE_STACKS = new Set([1,2,3,4,5,6])`; `GRAMMAR_LISTENING_DISTRACTORS` contains 180 variants across all 60 cards. Additional validated variants may be appended later. `ENABLE_VOCAB = false` remains reversible.
+
+Deployment from V12.0.0: extract the update-only ZIP and replace `app.js`, `grammar.js`, `index.html`, and `README.md` in the GitHub Pages root. No image uploads are necessary. The complete archive retains the existing App-Files and Images layout. JS/CSS URLs are versioned in HTML.
+
+## Previous release: V12.0.0
+
 # V12.0.0 Korean Memory Game — Stack 6 contrastive listening pilot
 
 Grammar Stack 6 Reading/Listening returns to the V10 image + single automatic Korean device-TTS prompt, followed by the existing level-dependent blank interval and four vertically stacked Korean sentences. One is the exact spoken sentence; three are manually curated near-matches, not sentences from other cards. Each differs by one or two meaningful word/grammar changes. The variants form balanced two-contrast sets to avoid making the correct answer identifiable simply by majority wording. Choices are shuffled each round, including retries. No repeat audio, typing, or speech input is offered during pilot answer selection. Incorrect selections show red/green choices and a highlighted selected/correct sentence comparison, corrective audio, breakdown, and missed-card-first restart. Correct answers advance automatically; all ten unique cards are required for completion.

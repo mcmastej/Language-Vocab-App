@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id);
-// V12.0.0 pilot configuration. Change only these settings to restore Vocab
-// or extend the image/audio → contrastive sentence-choice format to more Grammar stacks.
+// V12.1.0 configuration: contrastive listening is enabled for all six Grammar stacks.
+// Keep the set configurable for future testing; Vocab remains reversible.
 const ENABLE_VOCAB = false;
-const GRAMMAR_CONTRASTIVE_STACKS = new Set([6]);
+const GRAMMAR_CONTRASTIVE_STACKS = new Set([1,2,3,4,5,6]);
 const homeScreen=$("homeScreen"),vocabMenu=$("vocabMenu"),vocabStackMenu=$("vocabStackMenu"),grammarMenu=$("grammarMenu"),grammarSpeakingMenu=$("grammarSpeakingMenu");
 const startScreen=$("startScreen"),game=$("game"),vocabComplete=$("vocabComplete"),grammarGame=$("grammarGame"),grammarComplete=$("grammarComplete");
 const subtitle=$("subtitle"),scoreBox=$("scoreBox"),highScoreEl=$("highScore");
@@ -261,7 +261,7 @@ function selectGrammarMode(nextMode){
   document.querySelectorAll("[data-grammar-stack]").forEach(btn=>{
     const stack=Number(btn.dataset.grammarStack);
     const description=btn.querySelector("span");
-    description.textContent=usesGrammarContrastiveChoices(stack)?"10 sentences · Image + audio → choose the sentence (pilot)":description.dataset.defaultText;
+    description.textContent=usesGrammarContrastiveChoices(stack)?"10 sentences · Image + audio → choose the sentence":description.dataset.defaultText;
   });
 }
 function startGrammarGame(stack=grammarStackNumber,retryMissed=false){grammarStackNumber=stack;grammarPriorityCard=retryMissed&&grammarMissedCard&&GRAMMAR_CARDS.slice((stack-1)*10,stack*10).includes(grammarMissedCard)?grammarMissedCard:null;grammarMissedCard=null;clearTimers();speechSynthesis?.cancel();grammarLevel=1;grammarRun=GRAMMAR_CARDS.slice((grammarStackNumber-1)*10,grammarStackNumber*10);grammarLocked=false;grammarCompletedCount=0;grammarCompleted.textContent="0";grammarTotal.textContent=grammarRun.length;hideAllScreens();grammarGame.classList.remove("hidden");grammarGame.classList.toggle("grammar-pilot",usesGrammarContrastiveChoices());subtitle.textContent=`Grammar · Stack ${grammarStackNumber} · ${usesGrammarContrastiveChoices()?"Image + audio → Korean":grammarMode==="listening"?"Korean → Image":"Image → Korean"}`;startGrammarLevel()}

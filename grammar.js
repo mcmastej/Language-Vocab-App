@@ -61,3 +61,58 @@ const GRAMMAR_CARDS = [
 {"image": "G058.jpg", "sentence": "한국어를 더 잘하려면 매일 연습해야 해요.", "meaning": "If I want to get better at Korean, I have to practice every day.", "breakdown": [["한국어를", "한국어 + 를", "Korean (object)"], ["더 잘하려면", "더 / 잘하다 + -(으)려면", "if I want to do better"], ["매일", "매일", "every day"], ["연습해야 해요", "연습하다 + -아/어야 하다", "have to practice"]], "grammarNote": "-(으)려면 expresses a condition tied to an intended goal. -아/어야 하다 expresses necessity or obligation."},
 {"image": "G059.jpg", "sentence": "처음에는 어려웠는데 하다 보니까 점점 익숙해졌어요.", "meaning": "It was difficult at first, but as I kept doing it, I gradually got used to it.", "breakdown": [["처음에는", "처음 + 에 + 는", "at first (contrastive topic)"], ["어려웠는데", "어렵다 + -았/었는데", "it was difficult, but"], ["하다 보니까", "하다 + -다 보니까", "as I kept doing it"], ["점점 익숙해졌어요", "점점 / 익숙하다 + -아/어지다 + -았/었어요", "gradually became accustomed to it"]], "grammarNote": "-았/었는데 gives past background or contrast. -다 보니까 describes a realization or result arising through continued action. -아/어지다 marks a change of state; 익숙하다 becomes 익숙해졌어요 in the past."}
 ];
+
+// V12.0.0: curated listening distractors, keyed by existing Grammar image ID.
+// Each pool has three variants; additional validated variants may be appended later.
+const GRAMMAR_LISTENING_DISTRACTORS = {
+  "G050.jpg": [
+    "평일에는 퇴근하고 나서 보통 뭐 해요?",
+    "요즘 퇴근하고 나서 먼저 뭐 해요?",
+    "평일에는 퇴근하고 나서 먼저 뭐 해요?"
+  ],
+  "G051.jpg": [
+    "시간이 조금 나면 새로운 카페에 가 보고 싶어요.",
+    "시간이 나면 유명한 카페에 가 보고 싶어요.",
+    "시간이 조금 나면 유명한 카페에 가 보고 싶어요."
+  ],
+  "G052.jpg": [
+    "동생을 기다리면서 근처 가게들을 구경했어요.",
+    "친구를 기다리면서 여러 가게들을 구경했어요.",
+    "동생을 기다리면서 여러 가게들을 구경했어요."
+  ],
+  "G053.jpg": [
+    "내일은 할 일이 많아서 밖에 못 나갈 것 같아요.",
+    "오늘은 할 일이 너무 많아서 밖에 못 나갈 것 같아요.",
+    "내일은 할 일이 너무 많아서 밖에 못 나갈 것 같아요."
+  ],
+  "G054.jpg": [
+    "그 식당은 가격도 저렴하고 음식도 맛있더라고요.",
+    "그 식당은 가격도 괜찮고 음식도 정말 맛있더라고요.",
+    "그 식당은 가격도 저렴하고 음식도 정말 맛있더라고요."
+  ],
+  "G055.jpg": [
+    "주말에 시간이 되면 영화 보러 갈래요?",
+    "주말에 시간이 되면 같이 영화 보러 갈까요?",
+    "주말에 시간이 되면 영화 보러 갈까요?"
+  ],
+  "G056.jpg": [
+    "일찍 자려고 노력하고 있어요.",
+    "요즘 조금 일찍 자려고 노력하고 있어요.",
+    "조금 일찍 자려고 노력하고 있어요."
+  ],
+  "G057.jpg": [
+    "비가 그치면 잠깐 나갈게요.",
+    "비가 그치면 바로 나가려고요.",
+    "비가 그치면 잠깐 나가려고요."
+  ],
+  "G058.jpg": [
+    "한국어를 잘하려면 매일 연습해야 해요.",
+    "한국어를 더 잘하려면 꾸준히 연습해야 해요.",
+    "한국어를 잘하려면 꾸준히 연습해야 해요."
+  ],
+  "G059.jpg": [
+    "처음에는 힘들었는데 하다 보니까 점점 익숙해졌어요.",
+    "처음에는 어려웠는데 하다 보니까 이제는 익숙해졌어요.",
+    "처음에는 힘들었는데 하다 보니까 이제는 익숙해졌어요."
+  ]
+};

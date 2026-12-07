@@ -1,3 +1,15 @@
+# V12.0.0 Korean Memory Game — Stack 6 contrastive listening pilot
+
+Grammar Stack 6 Reading/Listening returns to the V10 image + single automatic Korean device-TTS prompt, followed by the existing level-dependent blank interval and four vertically stacked Korean sentences. One is the exact spoken sentence; three are manually curated near-matches, not sentences from other cards. Each differs by one or two meaningful word/grammar changes. The variants form balanced two-contrast sets to avoid making the correct answer identifiable simply by majority wording. Choices are shuffled each round, including retries. No repeat audio, typing, or speech input is offered during pilot answer selection. Incorrect selections show red/green choices and a highlighted selected/correct sentence comparison, corrective audio, breakdown, and missed-card-first restart. Correct answers advance automatically; all ten unique cards are required for completion.
+
+The pilot stops without scoring if audio fails or times out; return Home and retry. This prevents an image-only question from being treated as a listening assessment. Device TTS is unchanged; no new audio assets or external services. Stacks 1–5 Reading/Listening, all Speaking/Writing, Alphabet, hidden Vocab, existing answer equivalencies, original sentences and images are retained.
+
+Configuration: `GRAMMAR_CONTRASTIVE_STACKS = new Set([6])`. `GRAMMAR_LISTENING_DISTRACTORS` in grammar.js holds three variants per image ID (G050–G059). Future pools can be expanded; three distinct non-equivalent variants are selected per round. Add validated pools before enabling another stack. `ENABLE_VOCAB = false` remains reversible.
+
+Deployment from V11.0.0: replace `app.js`, `grammar.js`, `index.html`, and `README.md` in the GitHub Pages root. The complete archive retains the App-Files and Images layout; deploy as in previous releases. The 185 images, words.js, styles.css, and manifest.json are unchanged. The HTML versions both app.js and grammar.js to reduce stale-cache conflicts.
+
+## Previous release: V11.0.0
+
 # V11.0.0 Korean Memory Game — Stack 6 sentence reproduction pilot
 
 Grammar Stack 6 Reading/Listening retains the image and single automatic Korean device-TTS prompt, followed by the existing level-dependent blank interval. Instead of multiple-choice sentences, the learner types or speaks the entire sentence using the existing Speaking/Writing input interface and presses Submit. No prompt replay or answer choices are provided. Existing Korean answer normalization (including 좀/조금 and -고요/-구요), corrective highlighting, submitted/correct answer comparison, review audio, breakdown, missed-card-first retry and 10-card progression are retained. Stacks 1–5 Reading/Listening retain sentence/audio prompts, image choices and Repeat Audio. All Speaking/Writing modes, Alphabet and study content remain intact; Vocab remains hidden.

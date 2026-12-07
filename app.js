@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id);
-// V10.0.0 pilot configuration. Change only these settings to restore Vocab
-// or extend the image/audio → sentence-choice format to more Grammar stacks.
+// V11.0.0 pilot configuration. Change only these settings to restore Vocab
+// or extend the image/audio → sentence reproduction format to more Grammar stacks.
 const ENABLE_VOCAB = false;
-const GRAMMAR_SENTENCE_CHOICE_STACKS = new Set([6]);
+const GRAMMAR_REPRODUCTION_STACKS = new Set([6]);
 const homeScreen=$("homeScreen"),vocabMenu=$("vocabMenu"),vocabStackMenu=$("vocabStackMenu"),grammarMenu=$("grammarMenu"),grammarSpeakingMenu=$("grammarSpeakingMenu");
 const startScreen=$("startScreen"),game=$("game"),vocabComplete=$("vocabComplete"),grammarGame=$("grammarGame"),grammarComplete=$("grammarComplete");
 const subtitle=$("subtitle"),scoreBox=$("scoreBox"),highScoreEl=$("highScore");
@@ -226,14 +226,15 @@ function handleImageChoice(btn,word){
 /* ---------- Grammar memory modes ---------- */
 let grammarMode="speaking",grammarLevel=1,grammarRun=[],grammarLocked=false,grammarStackNumber=1;
 let grammarMissedCard=null,grammarPriorityCard=null;
-function usesGrammarSentenceChoices(stack=grammarStackNumber){
-  return grammarMode==="listening"&&GRAMMAR_SENTENCE_CHOICE_STACKS.has(stack);
+function usesGrammarReproduction(stack=grammarStackNumber){
+  return grammarMode==="listening"&&GRAMMAR_REPRODUCTION_STACKS.has(stack);
 }
+function usesGrammarAnswerEntry(){return grammarMode==="speaking"||usesGrammarReproduction()}
 // Warm the browser cache before the learner selects a pilot stack. Keep the
 // Image objects alive so the first prompt can normally speak in the tap event.
 const grammarPilotImages=new Map();
 function preloadGrammarPilotImages(){
-  for(const stack of GRAMMAR_SENTENCE_CHOICE_STACKS){
+  for(const stack of GRAMMAR_REPRODUCTION_STACKS){
     for(const card of GRAMMAR_CARDS.slice((stack-1)*10,stack*10)){
       if(grammarPilotImages.has(card.image))continue;
       const img=imageElement(card.image);
@@ -260,17 +261,17 @@ function selectGrammarMode(nextMode){
   document.querySelectorAll("[data-grammar-stack]").forEach(btn=>{
     const stack=Number(btn.dataset.grammarStack);
     const description=btn.querySelector("span");
-    description.textContent=usesGrammarSentenceChoices(stack)?"10 sentences · Image + audio → sentence (pilot)":description.dataset.defaultText;
+    description.textContent=usesGrammarReproduction(stack)?"10 sentences · Image + audio → reproduce sentence (pilot)":description.dataset.defaultText;
   });
 }
-function startGrammarGame(stack=grammarStackNumber,retryMissed=false){grammarStackNumber=stack;grammarPriorityCard=retryMissed&&grammarMissedCard&&GRAMMAR_CARDS.slice((stack-1)*10,stack*10).includes(grammarMissedCard)?grammarMissedCard:null;grammarMissedCard=null;clearTimers();speechSynthesis?.cancel();grammarLevel=1;grammarRun=GRAMMAR_CARDS.slice((grammarStackNumber-1)*10,grammarStackNumber*10);grammarLocked=false;grammarCompletedCount=0;grammarCompleted.textContent="0";grammarTotal.textContent=grammarRun.length;hideAllScreens();grammarGame.classList.remove("hidden");grammarGame.classList.toggle("grammar-pilot",usesGrammarSentenceChoices());subtitle.textContent=`Grammar · Stack ${grammarStackNumber} · ${usesGrammarSentenceChoices()?"Image + audio → Korean":grammarMode==="listening"?"Korean → Image":"Image → Korean"}`;startGrammarLevel()}
+function startGrammarGame(stack=grammarStackNumber,retryMissed=false){grammarStackNumber=stack;grammarPriorityCard=retryMissed&&grammarMissedCard&&GRAMMAR_CARDS.slice((stack-1)*10,stack*10).includes(grammarMissedCard)?grammarMissedCard:null;grammarMissedCard=null;clearTimers();speechSynthesis?.cancel();grammarLevel=1;grammarRun=GRAMMAR_CARDS.slice((grammarStackNumber-1)*10,grammarStackNumber*10);grammarLocked=false;grammarCompletedCount=0;grammarCompleted.textContent="0";grammarTotal.textContent=grammarRun.length;hideAllScreens();grammarGame.classList.remove("hidden");grammarGame.classList.toggle("grammar-pilot",usesGrammarReproduction());subtitle.textContent=`Grammar · Stack ${grammarStackNumber} · ${usesGrammarReproduction()?"Image + audio → Korean":grammarMode==="listening"?"Korean → Image":"Image → Korean"}`;startGrammarLevel()}
 function startGrammarLevel(){clearTimers();grammarLocked=false;if(!grammarRun.length){finishGrammarGame();return}currentGrammarCard=grammarPriorityCard&&grammarRun.includes(grammarPriorityCard)?grammarRun.splice(grammarRun.indexOf(grammarPriorityCard),1)[0]:chooseGrammarCard();grammarPriorityCard=null;$("grammarLevel").textContent=grammarLevel;hideGrammarStages();grammarQuestionBreakdown.classList.add("hidden");grammarAnswerBreakdown.classList.add("hidden");grammarQuestionBreakdownBtn.classList.add("hidden");grammarAnswerBreakdownBtn.classList.add("hidden");$("grammarRestartWrongBtn").classList.add("hidden");$("grammarHearQuestionBtn").classList.add("hidden");grammarCorrectAnswerBlock.classList.add("hidden");$("grammarUserAnswerReview").classList.add("hidden");if(grammarMode==="listening")startGrammarListening();else startGrammarSpeaking()}
 function startGrammarListening(){
-  const sentenceChoices=usesGrammarSentenceChoices();
-  const promptStage=$(sentenceChoices?"grammarImageStage":"grammarSentenceStage");
+  const reproduction=usesGrammarReproduction();
+  const promptStage=$(reproduction?"grammarImageStage":"grammarSentenceStage");
   const epoch=timerEpoch,card=currentGrammarCard;
   const active=()=>epoch===timerEpoch&&currentGrammarCard===card&&!grammarGame.classList.contains("hidden")&&!promptStage.classList.contains("hidden");
-  grammarStatus.textContent=sentenceChoices?"Look and listen.":"Read and listen.";
+  grammarStatus.textContent=reproduction?"Look and listen.":"Read and listen.";
   promptStage.classList.remove("hidden");
   function beginAudio(){
     if(!active())return;
@@ -279,24 +280,25 @@ function startGrammarListening(){
       if(!active())return;
       promptStage.classList.add("hidden");$("grammarBlankStage").classList.remove("hidden");grammarStatus.textContent="Remember it.";
       timers.push(setTimeout(()=>{
-        $("grammarBlankStage").classList.add("hidden");showGrammarChoices();
-        grammarStatus.textContent=sentenceChoices?"Choose the sentence.":"Choose the matching image.";
+        $("grammarBlankStage").classList.add("hidden");
+        if(reproduction)showGrammarAnswerEntry();
+        else{showGrammarChoices();grammarStatus.textContent="Choose the matching image.";}
       },grammarLevel*1000));
     };
     speakKorean(card.sentence,reason=>{
       if(!active())return;
       // If device TTS is unavailable or fails, preserve a usable visual prompt.
       // No replay or extra audio is introduced into the pilot.
-      if(sentenceChoices&&(reason==="error"||reason==="unavailable")){
+      if(reproduction&&(reason==="error"||reason==="unavailable")){
         grammarStatus.textContent="Look carefully. (Audio unavailable)";
         timers.push(setTimeout(beginMemory,Math.max(0,2000-(Date.now()-started))));
       }else{
-        if(sentenceChoices&&reason==="timeout")speechSynthesis.cancel();
+        if(reproduction&&reason==="timeout")speechSynthesis.cancel();
         beginMemory();
       }
     });
   }
-  if(sentenceChoices){
+  if(reproduction){
     grammarPromptKo.textContent="";
     const img=imageElement(card.image);
     grammarImage.replaceChildren(img);
@@ -313,21 +315,31 @@ function startGrammarListening(){
     beginAudio();
   }
 }
-function startGrammarSpeaking(){grammarStatus.textContent="Look carefully.";$("grammarImageStage").classList.remove("hidden");grammarImage.innerHTML="";grammarImage.appendChild(imageElement(currentGrammarCard.image));timers.push(setTimeout(()=>{$("grammarImageStage").classList.add("hidden");$("grammarBlankStage").classList.remove("hidden");grammarStatus.textContent="Remember it."},2000));timers.push(setTimeout(()=>{$("grammarBlankStage").classList.add("hidden");$("grammarAnswerStage").classList.remove("hidden");grammarStatus.textContent="What was the sentence?";grammarAnswerInput.value="";resizeGrammarAnswer();grammarAnswerInput.disabled=false;grammarAnswerInput.focus()},2000+grammarLevel*1000))}
+function startGrammarSpeaking(){grammarStatus.textContent="Look carefully.";$("grammarImageStage").classList.remove("hidden");grammarImage.innerHTML="";grammarImage.appendChild(imageElement(currentGrammarCard.image));timers.push(setTimeout(()=>{$("grammarImageStage").classList.add("hidden");$("grammarBlankStage").classList.remove("hidden");grammarStatus.textContent="Remember it."},2000));timers.push(setTimeout(()=>{$("grammarBlankStage").classList.add("hidden");showGrammarAnswerEntry()},2000+grammarLevel*1000))}
+function showGrammarAnswerEntry(){
+  $("grammarAnswerStage").classList.remove("hidden");
+  grammarStatus.textContent="What was the sentence?";
+  grammarAnswerInput.value="";resizeGrammarAnswer();grammarAnswerInput.disabled=false;
+  if(usesGrammarReproduction()){
+    $("grammarChoiceGrid").replaceChildren();
+    $("grammarReplayBtn").disabled=true;
+    $("grammarReplayActions").classList.add("hidden");
+    grammarSpeechNote.textContent=window.SpeechRecognition||window.webkitSpeechRecognition?"Speech input is optional. If available, it fills the box; you still press Submit.":"Speech input is not supported in this browser. Typing is available.";
+  }
+  grammarAnswerInput.focus();
+}
 function grammarDistractors(){return shuffle(GRAMMAR_CARDS.slice((grammarStackNumber-1)*10,grammarStackNumber*10).filter(c=>c!==currentGrammarCard)).slice(0,3)}
 function showGrammarChoices(){
-  const sentenceChoices=usesGrammarSentenceChoices();
   const replay=$("grammarReplayBtn"),grid=$("grammarChoiceGrid");
-  replay.disabled=sentenceChoices;
-  $("grammarReplayActions").classList.toggle("hidden",sentenceChoices);
-  grid.classList.toggle("grammar-sentence-choices",sentenceChoices);
+  replay.disabled=false;
+  $("grammarReplayActions").classList.remove("hidden");
+  grid.classList.remove("grammar-sentence-choices");
   grid.replaceChildren();
   shuffle([currentGrammarCard,...grammarDistractors()]).forEach(card=>{
     const btn=document.createElement("button");btn.type="button";
-    btn.className=sentenceChoices?"sentence-choice":"image-choice";
+    btn.className="image-choice";
     btn.dataset.correct=card===currentGrammarCard?"true":"false";
-    if(sentenceChoices){btn.lang="ko";btn.textContent=card.sentence;}
-    else btn.appendChild(imageElement(card.image));
+    btn.appendChild(imageElement(card.image));
     btn.addEventListener("click",()=>handleGrammarChoice(btn,card));grid.appendChild(btn);
   });
   $("grammarChoiceStage").classList.remove("hidden");
@@ -363,9 +375,9 @@ function renderGrammarDiff(user,expected){
  paint($("grammarSubmittedAnswer"),user,a,goodA);paint(grammarCorrectAnswer,expected,b,goodB);
 }
 
-function grammarWrong(){clearTimers();grammarLocked=true;grammarMissedCard=currentGrammarCard;if(grammarMode!=="listening")hideGrammarStages();grammarFeedback.classList.remove("hidden");grammarFeedbackTitle.textContent="Incorrect";grammarStatus.textContent="Game over";grammarCorrectAnswer.textContent=currentGrammarCard.sentence;if(grammarMode==="speaking"){$("grammarUserAnswerReview").classList.remove("hidden");renderGrammarDiff(grammarAnswerInput.value,currentGrammarCard.sentence);}else{$("grammarUserAnswerReview").classList.add("hidden");}grammarCorrectAnswerBlock.classList.remove("hidden");$("grammarRestartWrongBtn").classList.remove("hidden");renderGrammarBreakdown(grammarMode==="listening"?grammarQuestionBreakdown:grammarAnswerBreakdown);if(grammarMode==="listening"){grammarQuestionBreakdownBtn.classList.remove("hidden");grammarQuestionBreakdownBtn.textContent="Breakdown sentence";$("grammarHearQuestionBtn").classList.remove("hidden")}else{grammarAnswerBreakdownBtn.classList.remove("hidden");grammarAnswerBreakdownBtn.textContent="Breakdown answer"}}
+function grammarWrong(){clearTimers();grammarLocked=true;grammarMissedCard=currentGrammarCard;if(usesGrammarAnswerEntry())hideGrammarStages();grammarFeedback.classList.remove("hidden");grammarFeedbackTitle.textContent="Incorrect";grammarStatus.textContent="Game over";grammarCorrectAnswer.textContent=currentGrammarCard.sentence;if(usesGrammarAnswerEntry()){$("grammarUserAnswerReview").classList.remove("hidden");renderGrammarDiff(grammarAnswerInput.value,currentGrammarCard.sentence);}else{$("grammarUserAnswerReview").classList.add("hidden");}grammarCorrectAnswerBlock.classList.remove("hidden");$("grammarRestartWrongBtn").classList.remove("hidden");renderGrammarBreakdown(usesGrammarAnswerEntry()?grammarAnswerBreakdown:grammarQuestionBreakdown);if(!usesGrammarAnswerEntry()){grammarQuestionBreakdownBtn.classList.remove("hidden");grammarQuestionBreakdownBtn.textContent="Breakdown sentence";$("grammarHearQuestionBtn").classList.remove("hidden")}else{grammarAnswerBreakdownBtn.classList.remove("hidden");grammarAnswerBreakdownBtn.textContent="Breakdown answer";if(usesGrammarReproduction())$("grammarHearQuestionBtn").classList.remove("hidden")}}
 function handleGrammarChoice(btn,card){if(grammarLocked)return;grammarLocked=true;$("grammarReplayBtn").disabled=true;speechSynthesis?.cancel();const buttons=[...$("grammarChoiceGrid").querySelectorAll("button[data-correct]")];buttons.forEach(b=>b.disabled=true);if(card===currentGrammarCard){btn.classList.add("correct-choice");grammarCorrect()}else{btn.classList.add("wrong-choice");buttons.find(b=>b.dataset.correct==="true")?.classList.add("correct-choice");timers.push(setTimeout(grammarWrong,450))}}
-function submitGrammarAnswer(){if(grammarLocked||!currentGrammarCard)return;if(normalizeGrammarAnswer(grammarAnswerInput.value)===normalizeGrammarAnswer(currentGrammarCard.sentence))grammarCorrect();else grammarWrong()}
+function submitGrammarAnswer(){if(grammarLocked||!currentGrammarCard||!usesGrammarAnswerEntry()||grammarGame.classList.contains("hidden")||$("grammarAnswerStage").classList.contains("hidden"))return;if(normalizeGrammarAnswer(grammarAnswerInput.value)===normalizeGrammarAnswer(currentGrammarCard.sentence))grammarCorrect();else grammarWrong()}
 function finishGrammarGame(){clearTimers();speechSynthesis?.cancel();hideAllScreens();grammarComplete.classList.remove("hidden");$("grammarCompleteStack").textContent=`Grammar Stack ${grammarStackNumber}`;subtitle.textContent=`Grammar · Stack ${grammarStackNumber} · Complete`}
 function grammarBackToMenu(){clearTimers();speechSynthesis?.cancel();openGrammarMenu()}
 /* ---------- Navigation ---------- */
@@ -413,7 +425,7 @@ $("grammarCompleteHomeBtn").addEventListener("click",openGrammarMenu);
 $("grammarRestartBtn").addEventListener("click",()=>startGrammarGame());
 grammarQuestionBreakdownBtn.addEventListener("click",()=>toggleGrammarBreakdown(grammarQuestionBreakdownBtn,grammarQuestionBreakdown,"sentence"));
 grammarAnswerBreakdownBtn.addEventListener("click",()=>toggleGrammarBreakdown(grammarAnswerBreakdownBtn,grammarAnswerBreakdown,"answer"));
-$("grammarReplayBtn").addEventListener("click",()=>{if(grammarMode==="listening"&&!usesGrammarSentenceChoices()&&!grammarLocked&&currentGrammarCard&&!$("grammarChoiceStage").classList.contains("hidden"))speakKorean(currentGrammarCard.sentence)});
+$("grammarReplayBtn").addEventListener("click",()=>{if(grammarMode==="listening"&&!usesGrammarReproduction()&&!grammarLocked&&currentGrammarCard&&!$("grammarChoiceStage").classList.contains("hidden"))speakKorean(currentGrammarCard.sentence)});
 $("grammarHearQuestionBtn").addEventListener("click",()=>currentGrammarCard&&speakKorean(currentGrammarCard.sentence));
 $("grammarHearAnswerBtn").addEventListener("click",()=>currentGrammarCard&&speakKorean(currentGrammarCard.sentence));
 $("grammarRestartWrongBtn").addEventListener("click",()=>startGrammarGame(grammarStackNumber,true));
@@ -430,9 +442,16 @@ if(SpeechRecognition){
 
   const grammarRecognition=new SpeechRecognition();
   grammarRecognition.lang="ko-KR";grammarRecognition.interimResults=false;grammarRecognition.maxAlternatives=1;
-  $("grammarSpeakBtn").addEventListener("click",()=>{grammarSpeechNote.textContent="Listening…";grammarRecognition.start()});
-  grammarRecognition.onresult=e=>{grammarAnswerInput.value=e.results[0][0].transcript.trim();resizeGrammarAnswer();grammarSpeechNote.textContent="Speech captured. Press Submit."};
-  grammarRecognition.onerror=()=>{grammarSpeechNote.textContent="Speech input was not available. You can type the answer."};
+  let grammarRecognitionEpoch=-1,grammarRecognitionBusy=false;
+  const activeGrammarRecognition=()=>grammarRecognitionEpoch===timerEpoch&&!grammarLocked&&usesGrammarAnswerEntry()&&!grammarGame.classList.contains("hidden")&&!$("grammarAnswerStage").classList.contains("hidden");
+  $("grammarSpeakBtn").addEventListener("click",()=>{
+    if(grammarRecognitionBusy||grammarLocked||grammarGame.classList.contains("hidden")||$("grammarAnswerStage").classList.contains("hidden"))return;
+    grammarRecognitionEpoch=timerEpoch;grammarSpeechNote.textContent="Listening…";
+    try{grammarRecognitionBusy=true;grammarRecognition.start()}catch{grammarRecognitionBusy=false;grammarSpeechNote.textContent="Speech input was not available. You can type the answer.";}
+  });
+  grammarRecognition.onresult=e=>{if(!activeGrammarRecognition())return;grammarAnswerInput.value=e.results[0][0].transcript.trim();resizeGrammarAnswer();grammarSpeechNote.textContent="Speech captured. Press Submit."};
+  grammarRecognition.onerror=()=>{if(activeGrammarRecognition())grammarSpeechNote.textContent="Speech input was not available. You can type the answer.";};
+  grammarRecognition.onend=()=>{grammarRecognitionBusy=false;};
 }else{
   $("speakBtn").disabled=true;$("grammarSpeakBtn").disabled=true;
   speechNote.textContent="Speech input is not supported in this browser. Typing is available.";

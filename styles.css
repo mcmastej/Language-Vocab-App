@@ -281,3 +281,16 @@
 #grammarAnswerStage #grammarSpeakBtn{align-self:flex-start;min-height:52px}
 #grammarSubmittedAnswer,#grammarCorrectAnswer{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .grammar-diff-mark{background:#ffe58b;color:inherit;border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+
+/* V10.0.0: pilot sentence choices, scoped to Grammar Reading/Listening. */
+#grammarChoiceGrid.grammar-sentence-choices{grid-template-columns:minmax(0,1fr);gap:12px}
+#grammarChoiceGrid .sentence-choice{width:100%;min-width:0;min-height:64px;padding:14px 16px;border:2px solid #d1d5db;border-radius:14px;background:#f8fafc;color:#111827;text-align:left;font-family:inherit;font-size:clamp(1.05rem,3.8vw,1.25rem);line-height:1.55;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;transition:border-color .12s,background .12s}
+#grammarChoiceGrid .sentence-choice:not(:disabled):active{background:#e5e7eb}
+#grammarChoiceGrid .sentence-choice:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+#grammarChoiceGrid .sentence-choice.correct-choice{border-color:#22c55e;background:#dcfce7}
+#grammarChoiceGrid .sentence-choice.wrong-choice{border-color:#ef4444;background:#fee2e2}
+#grammarChoiceGrid .sentence-choice:disabled{opacity:1;cursor:default}
+#grammarGame.grammar-pilot .levelbar{gap:8px}
+#grammarGame.grammar-pilot .levelbar strong,#grammarGame.grammar-pilot .home-button{flex-shrink:0;white-space:nowrap}
+#grammarGame.grammar-pilot #grammarStatus{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}

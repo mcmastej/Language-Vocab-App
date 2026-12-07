@@ -1,6 +1,12 @@
-# V9.4.1 Korean Memory Game
+# V10.0.0 Korean Memory Game — Stack 6 Reading/Listening pilot
 
-Current release: accepts colloquial -구요 in place of standard -고요 in Grammar and Vocab Speaking/Writing, with equivalent endings excluded from Grammar error highlighting. 125 vocabulary words in five stacks and 60 grammar sentences in six stacks. Grammar Stack 6 is available in both modes. Grammar and Vocab retain missed-card-first retries; fresh starts and completion restarts remain randomized.
+Current release: the home page hides Vocab without deleting any Vocab data, images, or gameplay. Grammar Stack 6 alone uses an image with one automatic Korean TTS prompt, then the existing level-based blank interval, then four vertically stacked Korean sentence choices from Stack 6. Repeat Audio is unavailable during this pilot's answer selection; review audio and breakdowns remain available after an incorrect answer. Stacks 1–5 retain sentence/audio prompts, image choices and Repeat Audio. Speaking/Writing and Alphabet remain unchanged. All 60 grammar sentences, 125 vocabulary words and 185 images are retained. Audio generation remains device TTS.
+
+Configuration in `app.js`: `ENABLE_VOCAB = false` hides Vocab; set it to `true` to restore the button. `GRAMMAR_SENTENCE_CHOICE_STACKS = new Set([6])` controls which Grammar Reading/Listening stacks use the pilot. A cold image cache waits for the image to load before speech begins; if TTS reports an error, the pilot retains the image for at least two seconds. Leaving a round invalidates pending speech callbacks. The original 30-second speech completion watchdog is retained.
+
+Upload only the four changed files (`index.html`, `app.js`, `styles.css`, `README.md`) from App-Files to the existing GitHub Pages root, or use the complete archive with the existing flat deployment layout. The updated HTML includes versioned JS/CSS URLs to reduce stale-cache mismatches.
+
+Previous release V9.4.1: accepts colloquial -구요 in place of standard -고요 in Grammar and Vocab Speaking/Writing, with equivalent endings excluded from Grammar error highlighting. 125 vocabulary words in five stacks and 60 grammar sentences in six stacks. Grammar Stack 6 is available in both modes. Grammar and Vocab retain missed-card-first retries; fresh starts and completion restarts remain randomized.
 
 # V9.1.3 Korean Memory Game
 

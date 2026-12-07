@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111827">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=10.0.0">
   <title>Korean Memory Game</title>
 </head>
 <body>
@@ -26,13 +26,13 @@
         <strong>Alphabet</strong>
         <span>Learn Hangul letters and syllable blocks.</span>
       </button>
-      <button id="vocabSectionBtn" class="mode-card">
+      <button id="vocabSectionBtn" class="mode-card hidden">
         <strong>Vocab</strong>
         <span>Practice Korean vocabulary with memory-based speaking, writing, listening, and reading.</span>
       </button>
       <button id="grammarSectionBtn" class="mode-card">
         <strong>Grammar</strong>
-        <span>Practice producing complete Korean answers to questions.</span>
+        <span>Practice recognizing and producing complete Korean sentences.</span>
       </button>
     </div>
   </section>
@@ -88,7 +88,7 @@
     <div class="mode-grid">
       <button id="grammarReadingModeBtn" class="mode-card">
         <strong>Reading/Listening</strong>
-        <span>Read and hear a complete Korean sentence, remember it, then choose the matching image.</span>
+        <span>Listen and remember, then choose the matching image or sentence.</span>
       </button>
       <button id="grammarSpeakingModeBtn" class="mode-card">
         <strong>Speaking/Writing</strong>
@@ -101,18 +101,18 @@
   <section id="grammarSpeakingMenu" class="panel home-panel hidden">
     <h2 id="grammarModeMenuTitle">Grammar · Stack 1</h2>
     <div class="mode-grid">
-      <button id="answerQuestionBtn" class="mode-card">
+      <button id="answerQuestionBtn" class="mode-card" data-grammar-stack="1">
         <strong>Grammar Stack 1</strong>
-        <span>10 sentences · memory challenge</span>
+        <span data-default-text="10 sentences · memory challenge">10 sentences · memory challenge</span>
       </button>
-      <button id="grammarStack2Btn" class="mode-card" type="button">
+      <button id="grammarStack2Btn" class="mode-card" type="button" data-grammar-stack="2">
         <strong>Grammar Stack 2</strong>
-        <span>10 new sentences · memory challenge</span>
+        <span data-default-text="10 new sentences · memory challenge">10 new sentences · memory challenge</span>
       </button>
-      <button id="grammarStack3Btn" class="mode-card" type="button"><strong>Grammar Stack 3</strong><span>10 sentences · G020–G029</span></button>
-      <button id="grammarStack4Btn" class="mode-card" type="button"><strong>Grammar Stack 4</strong><span>10 sentences · G030–G039</span></button>
-      <button id="grammarStack5Btn" class="mode-card" type="button"><strong>Grammar Stack 5</strong><span>10 sentences · G040–G049</span></button>
-      <button id="grammarStack6Btn" class="mode-card" type="button"><strong>Grammar Stack 6</strong><span>10 sentences · G050–G059</span></button>
+      <button id="grammarStack3Btn" class="mode-card" type="button" data-grammar-stack="3"><strong>Grammar Stack 3</strong><span data-default-text="10 sentences · G020–G029">10 sentences · G020–G029</span></button>
+      <button id="grammarStack4Btn" class="mode-card" type="button" data-grammar-stack="4"><strong>Grammar Stack 4</strong><span data-default-text="10 sentences · G030–G039">10 sentences · G030–G039</span></button>
+      <button id="grammarStack5Btn" class="mode-card" type="button" data-grammar-stack="5"><strong>Grammar Stack 5</strong><span data-default-text="10 sentences · G040–G049">10 sentences · G040–G049</span></button>
+      <button id="grammarStack6Btn" class="mode-card" type="button" data-grammar-stack="6"><strong>Grammar Stack 6</strong><span data-default-text="10 sentences · G050–G059">10 sentences · G050–G059</span></button>
     </div>
     <div class="actions"><button id="grammarSpeakingBackBtn" type="button">Back</button></div>
   </section>
@@ -309,7 +309,7 @@
     <div id="grammarSentenceStage" class="stage hidden"><div id="grammarPromptKo" class="presented-word grammar-sentence" lang="ko"></div></div>
     <div id="grammarImageStage" class="stage hidden"><div id="grammarImage" class="word-image grammar-image"></div></div>
     <div id="grammarBlankStage" class="stage blank-stage hidden"></div>
-    <div id="grammarChoiceStage" class="stage choice-stage hidden"><div id="grammarChoiceGrid" class="choice-grid"></div><div class="actions grammar-replay-actions"><button id="grammarReplayBtn" type="button">Repeat Audio</button></div></div>
+    <div id="grammarChoiceStage" class="stage choice-stage hidden"><div id="grammarChoiceGrid" class="choice-grid"></div><div id="grammarReplayActions" class="actions grammar-replay-actions"><button id="grammarReplayBtn" type="button">Repeat Audio</button></div></div>
     <div id="grammarAnswerStage" class="stage answer-stage hidden">
       <form id="grammarAnswerForm" autocomplete="off">
         <label for="grammarAnswerInput">Your sentence</label>
@@ -342,11 +342,11 @@
     </div>
   </section>
 
-  <footer><span>V9.4.1 · 125 vocab words · five Vocab stacks · six Grammar stacks</span></footer>
+  <footer><span>V10.0.0 · six Grammar stacks</span></footer>
 </main>
 <script src="words.js"></script>
 <script src="grammar.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=10.0.0"></script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));

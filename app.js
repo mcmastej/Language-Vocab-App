@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id);
-// V12.1.0 configuration: contrastive listening is enabled for all six Grammar stacks.
+// V12.2.0 configuration: contrastive listening is enabled for all seven Grammar stacks.
 // Keep the set configurable for future testing; Vocab remains reversible.
 const ENABLE_VOCAB = false;
-const GRAMMAR_CONTRASTIVE_STACKS = new Set([1,2,3,4,5,6]);
+const GRAMMAR_CONTRASTIVE_STACKS = new Set([1,2,3,4,5,6,7]);
 const homeScreen=$("homeScreen"),vocabMenu=$("vocabMenu"),vocabStackMenu=$("vocabStackMenu"),grammarMenu=$("grammarMenu"),grammarSpeakingMenu=$("grammarSpeakingMenu");
 const startScreen=$("startScreen"),game=$("game"),vocabComplete=$("vocabComplete"),grammarGame=$("grammarGame"),grammarComplete=$("grammarComplete");
 const subtitle=$("subtitle"),scoreBox=$("scoreBox"),highScoreEl=$("highScore");
@@ -426,6 +426,7 @@ $("grammarStack3Btn").addEventListener("click",()=>startGrammarGame(3));
 $("grammarStack4Btn").addEventListener("click",()=>startGrammarGame(4));
 $("grammarStack5Btn").addEventListener("click",()=>startGrammarGame(5));
 $("grammarStack6Btn").addEventListener("click",()=>startGrammarGame(6));
+$("grammarStack7Btn").addEventListener("click",()=>startGrammarGame(7));
 $("startBtn").addEventListener("click",()=>startVocabGame());
 $("startBackBtn").addEventListener("click",()=>selectVocabStack(vocabStack));
 $("gameHomeBtn").addEventListener("click",goMainHome);

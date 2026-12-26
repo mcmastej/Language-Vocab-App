@@ -1,3 +1,11 @@
+# V12.2.0 Korean Memory Game — Grammar Stack 7
+
+Adds Grammar Stack 7 (G060–G069) to both Reading/Listening and Speaking/Writing. Ten approved images, English meanings, sentence breakdowns, grammar notes, and 60 new close distractors are included. There are now 70 Grammar cards, 420 distractors, and seven stacks. The tested six-distractor pool, four randomly ordered choices, audio-synced image prompt, level-based memory delay, answer matching, corrective review, missed-card-first retry and ten-card completion behavior are unchanged. Vocab remains hidden. All previous grammar cards and distractors remain unchanged.
+
+Deployment from V12.1.1: extract the update-only ZIP and upload its contents to the GitHub Pages repository root, replacing app.js, grammar.js, index.html, and README.md and adding G060.jpg–G069.jpg. Each new JPEG is exactly 600 × 600 pixels, exported from the approved source collage. Existing images and other files remain in place.
+
+## Previous release: V12.1.1
+
 # V12.1.1 Korean Memory Game — Expanded Grammar distractor pools
 
 Adds three near-match distractors to each of the 60 existing Grammar Reading/Listening cards (G000–G059). All 180 previously tested distractors and all 60 correct sentences are preserved. Each card now has six distractors, for a total of 360. The new variants introduce another contrast in vocabulary or grammar, with one or two changed words relative to the correct sentence.

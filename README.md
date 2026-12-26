@@ -1,3 +1,13 @@
+# V12.1.1 Korean Memory Game — Expanded Grammar distractor pools
+
+Adds three near-match distractors to each of the 60 existing Grammar Reading/Listening cards (G000–G059). All 180 previously tested distractors and all 60 correct sentences are preserved. Each card now has six distractors, for a total of 360. The new variants introduce another contrast in vocabulary or grammar, with one or two changed words relative to the correct sentence.
+
+The existing V12.1.0 game engine already selects three unique distractors at random from each card's pool and shuffles them with the correct answer. Four written choices are displayed, with 20 possible sets of three distractors per card. The selection is not restricted to balanced groups. No gameplay logic, images, audio, Speaking/Writing, Alphabet, or hidden Vocab data or code have been changed.
+
+Deployment from V12.1.0: extract this update-only ZIP and replace **grammar.js**, **index.html**, and **README.md** at the GitHub Pages repository root. Keep all remaining files and images. The displayed release number and grammar.js cache URL are updated to V12.1.1; unchanged app.js and styles.css retain their existing cache URLs.
+
+## Previous release: V12.1.0
+
 # V12.1.0 Korean Memory Game — Contrastive listening across all six Grammar stacks
 
 Extends the tested V12.0.0 Stack 6 Reading/Listening format to Stacks 1–5. All six stacks now show the associated image while the original Korean sentence is spoken once, then the existing level-dependent blank interval, then four shuffled written sentences. Three curated distractors use one or two meaningful word or grammar changes. There is no Repeat Audio during answer selection. Incorrect-answer highlighting, corrective audio, breakdown, missed-card-first restart and ten-card progression are retained. The audio/image failure safeguards are retained for all six stacks.

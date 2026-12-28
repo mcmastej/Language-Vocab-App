@@ -69,10 +69,20 @@ const GRAMMAR_CARDS = [
 {"image": "G066.jpg", "sentence": "저녁 먹기 전에 잠깐 장을 보고 올게요.", "meaning": "I’ll quickly go grocery shopping and come back before dinner.", "breakdown": [["저녁 먹기 전에", "저녁 + 먹다 + -기 전에", "before eating dinner"], ["잠깐", "briefly / for a moment", "quickly / for a short while"], ["장을 보고", "장을 보다 + -고", "do the grocery shopping and"], ["올게요", "오다 + -(으)ㄹ게요", "I’ll come back"]], "grammarNote": "-기 전에 means before doing an action. -고 오다 means to do something and come back. -(으)ㄹ게요 expresses the speaker’s intention or promise. 장을 보다 is a common expression for grocery shopping."},
 {"image": "G067.jpg", "sentence": "어제는 피곤했는데 푹 자고 나니까 훨씬 괜찮아졌어요.", "meaning": "I was tired yesterday, but after getting a good night’s sleep, I felt much better.", "breakdown": [["어제는 피곤했는데", "어제 + 는 + 피곤하다 + -았/었는데", "I was tired yesterday, but"], ["푹 자고 나니까", "푹 + 자다 + -고 나니까", "after sleeping soundly"], ["훨씬", "much / far", "much"], ["괜찮아졌어요", "괜찮다 + -아/어지다 + -았/었어요", "I felt better / became okay"]], "grammarNote": "-았/었는데 gives past context or contrast. -고 나니까 introduces a result noticed after completing an action. -아/어지다 expresses a change of state."},
 {"image": "G068.jpg", "sentence": "내일 만날 장소를 아직 안 정했어요. 어디가 좋을까요?", "meaning": "We haven’t decided where to meet tomorrow yet. Where would be good?", "breakdown": [["내일 만날 장소를", "내일 + 만나다 + -(으)ㄹ + 장소 + 를", "the place to meet tomorrow"], ["아직 안 정했어요", "아직 + 안 + 정하다 + -았/었어요", "haven’t decided yet"], ["어디가", "어디 + 가", "which place"], ["좋을까요?", "좋다 + -(으)ㄹ까요?", "would be good?"]], "grammarNote": "-(으)ㄹ modifies a noun with a future or intended action. 안 negates a verb. -(으)ㄹ까요? can seek the listener’s opinion or suggestion."},
-{"image": "G069.jpg", "sentence": "주말에는 아무 데도 안 가고 집에서 쉬기만 했어요.", "meaning": "I didn’t go anywhere over the weekend and just rested at home.", "breakdown": [["주말에는", "주말 + 에는", "over the weekend"], ["아무 데도 안 가고", "아무 데 + 도 + 안 + 가다 + -고", "didn’t go anywhere, and"], ["집에서", "집 + 에서", "at home"], ["쉬기만 했어요", "쉬다 + -기만 하다 + -았/었어요", "only rested"]], "grammarNote": "아무 데도 with a negative verb means nowhere / not anywhere. -고 connects actions or clauses. -기만 하다 means only do an action."}
+{"image": "G069.jpg", "sentence": "주말에는 아무 데도 안 가고 집에서 쉬기만 했어요.", "meaning": "I didn’t go anywhere over the weekend and just rested at home.", "breakdown": [["주말에는", "주말 + 에는", "over the weekend"], ["아무 데도 안 가고", "아무 데 + 도 + 안 + 가다 + -고", "didn’t go anywhere, and"], ["집에서", "집 + 에서", "at home"], ["쉬기만 했어요", "쉬다 + -기만 하다 + -았/었어요", "only rested"]], "grammarNote": "아무 데도 with a negative verb means nowhere / not anywhere. -고 connects actions or clauses. -기만 하다 means only do an action."},
+{"image": "G070.jpg", "sentence": "오늘은 별로 바쁘지 않아서 일찍 집에 갈 수 있어요.", "meaning": "I’m not particularly busy today, so I can go home early.", "breakdown": [["오늘은", "오늘 + 은", "today + topic"], ["별로 바쁘지 않아서", "별로 + 바쁘다 + -지 않다 + -아서/어서", "because I am not particularly busy"], ["일찍 집에", "일찍 + 집 + 에", "home early"], ["갈 수 있어요", "가다 + -(으)ㄹ 수 있다", "can go"]], "grammarNote": "별로 is commonly used with a negative expression and means not particularly / not very. -지 않다 negates a verb or adjective. -아서/어서 links a reason to a result. -(으)ㄹ 수 있다 expresses ability or possibility."},
+{"image": "G071.jpg", "sentence": "지난주에 새로 생긴 카페에 가 본 적 있어요?", "meaning": "Have you ever been to the café that opened last week?", "breakdown": [["지난주에", "지난주 + 에", "last week"], ["새로 생긴 카페에", "새로 + 생기다 + -(으)ㄴ + 카페 + 에", "to the café that newly opened"], ["가 본 적 있어요?", "가다 + -아/어 보다 + -(으)ㄴ 적 (이) 있다", "have you ever been there?"]], "grammarNote": "-(으)ㄴ modifies a noun with a past or completed action. -아/어 본 적이 있다 expresses prior experience; the subject particle 이 is commonly omitted in conversation."},
+{"image": "G072.jpg", "sentence": "이번 주말에는 가족이랑 시간을 보내려고 해요.", "meaning": "I’m planning to spend time with my family this weekend.", "breakdown": [["이번 주말에는", "이번 + 주말 + 에는", "this weekend"], ["가족이랑", "가족 + 이랑", "with my family"], ["시간을", "시간 + 을", "time + object"], ["보내려고 해요", "보내다 + -(으)려고 하다", "am planning to spend"]], "grammarNote": "-(이)랑 is a conversational particle meaning with. -(으)려고 해요 expresses an intention or plan. 시간을 보내다 means to spend time."},
+{"image": "G073.jpg", "sentence": "저는 밖에서 먹는 것보다 집에서 요리하는 게 더 좋아요.", "meaning": "I prefer cooking at home to eating out.", "breakdown": [["저는", "저 + 는", "I + topic"], ["밖에서 먹는 것보다", "밖에서 + 먹다 + -는 것 + 보다", "rather than eating out"], ["집에서 요리하는 게", "집에서 + 요리하다 + -는 것이 → -는 게", "cooking at home"], ["더 좋아요", "더 + 좋다", "is better / I prefer"]], "grammarNote": "-는 것 turns an action into a noun-like expression. A보다 B가 더… compares B with A. -는 게 is the conversational contraction of -는 것이."},
+{"image": "G074.jpg", "sentence": "아직 시간이 좀 남았는데 커피 한잔할까요?", "meaning": "We still have some time left. Shall we have a cup of coffee?", "breakdown": [["아직 시간이 좀", "아직 + 시간 + 이 + 좀", "still some time"], ["남았는데", "남다 + -았/었는데", "is left, so / as background"], ["커피 한잔할까요?", "커피 + 한잔하다 + -(으)ㄹ까요?", "shall we have a cup of coffee?"]], "grammarNote": "-았/었는데 presents background or context for the next clause; 남았는데 can refer to the resulting state of time remaining. -(으)ㄹ까요? proposes a shared action."},
+{"image": "G075.jpg", "sentence": "무슨 일 있나요? 오늘 좀 피곤해 보여요.", "meaning": "Is something going on? You look a little tired today.", "breakdown": [["무슨 일", "무슨 + 일", "what matter / something going on"], ["있나요?", "있다 + -나요?", "is there something?"], ["오늘 좀", "오늘 + 좀", "a little today"], ["피곤해 보여요", "피곤하다 + -아/어 보이다", "look tired"]], "grammarNote": "-나요? is a softer conversational question ending. -아/어 보이다 describes how someone or something appears based on observation."},
+{"image": "G076.jpg", "sentence": "다음 주에 여행을 가기로 해서 요즘 준비하고 있어요.", "meaning": "I’ve decided to go on a trip next week, so I’ve been getting ready lately.", "breakdown": [["다음 주에", "다음 주 + 에", "next week"], ["여행을 가기로 해서", "여행 + 을 + 가다 + -기로 하다 + -아서/어서", "because I decided to go on a trip"], ["요즘", "lately / these days", "lately"], ["준비하고 있어요", "준비하다 + -고 있다", "am getting ready"]], "grammarNote": "-기로 하다 expresses a decision or arrangement. -아서/어서 gives the reason. -고 있다 describes an ongoing action or situation."},
+{"image": "G077.jpg", "sentence": "아무리 바빠도 아침은 꼭 먹으려고 해요.", "meaning": "No matter how busy I am, I try to make sure I eat breakfast.", "breakdown": [["아무리 바빠도", "아무리 + 바쁘다 + -아/어도", "no matter how busy"], ["아침은", "아침 + 은", "breakfast + topic"], ["꼭", "definitely / without fail", "make sure"], ["먹으려고 해요", "먹다 + -(으)려고 하다", "try / intend to eat"]], "grammarNote": "아무리 … -아/어도 means no matter how, or however much. 꼭 emphasizes doing something without fail. -(으)려고 하다 expresses an intention or effort."},
+{"image": "G078.jpg", "sentence": "어제 친구랑 이야기하다가 시간 가는 줄도 몰랐어요.", "meaning": "Yesterday, I was talking with a friend and didn’t even notice the time passing.", "breakdown": [["어제 친구랑", "어제 + 친구 + 랑", "yesterday with a friend"], ["이야기하다가", "이야기하다 + -다가", "while talking"], ["시간 가는 줄도", "시간 + 가다 + -는 줄 + 도", "even that time was passing"], ["몰랐어요", "모르다 + -았/었어요", "didn’t know / notice"]], "grammarNote": "-다가 links an ongoing action with a subsequent event or situation. -는 줄 모르다 means to be unaware that something is happening. 도 adds the emphasis even."},
+{"image": "G079.jpg", "sentence": "무리하지 마세요. 아직 몸이 완전히 회복되지 않았잖아요.", "meaning": "Don’t overexert yourself. You haven’t fully recovered yet, you know.", "breakdown": [["무리하지 마세요", "무리하다 + -지 마세요", "please don’t overexert yourself"], ["아직 몸이", "아직 + 몸 + 이", "your body still"], ["완전히", "completely / fully", "fully"], ["회복되지 않았잖아요", "회복되다 + -지 않다 + -았/었잖아요", "hasn’t recovered, you know"]], "grammarNote": "-지 마세요 politely asks someone not to do something. -지 않다 negates a verb or adjective. -잖아요 reminds the listener of a known or shared fact."}
 ];
 
-// V12.2.0: six curated listening distractors per Grammar image ID.
+// V12.3.0: six curated listening distractors per Grammar image ID.
 // Existing three variants retained, then three additional close contrasts.
 const GRAMMAR_LISTENING_DISTRACTORS = {
   "G000.jpg": [
@@ -634,5 +644,85 @@ const GRAMMAR_LISTENING_DISTRACTORS = {
     "주말에는 아무 데도 안 가고 집에서 자기만 했어요.",
     "어제는 아무 데도 안 가고 집에서 자기만 했어요.",
     "주말에는 아무 데도 못 가고 집에서 자기만 했어요."
+  ],
+  "G070.jpg": [
+    "내일은 별로 바쁘지 않아서 일찍 집에 갈 수 있어요.",
+    "오늘은 그렇게 바쁘지 않아서 일찍 집에 갈 수 있어요.",
+    "내일은 그렇게 바쁘지 않아서 일찍 집에 갈 수 있어요.",
+    "오늘은 별로 바쁘지 않아서 바로 집에 갈 수 있어요.",
+    "내일은 별로 바쁘지 않아서 바로 집에 갈 수 있어요.",
+    "오늘은 그렇게 바쁘지 않아서 바로 집에 갈 수 있어요."
+  ],
+  "G071.jpg": [
+    "지난달에 새로 생긴 카페에 가 본 적 있어요?",
+    "지난주에 새로 생긴 식당에 가 본 적 있어요?",
+    "지난달에 새로 생긴 식당에 가 본 적 있어요?",
+    "지난주에 새로 생긴 카페에 들러 본 적 있어요?",
+    "지난달에 새로 생긴 카페에 들러 본 적 있어요?",
+    "지난주에 새로 생긴 식당에 들러 본 적 있어요?"
+  ],
+  "G072.jpg": [
+    "다음 주말에는 가족이랑 시간을 보내려고 해요.",
+    "이번 주말에는 친구랑 시간을 보내려고 해요.",
+    "다음 주말에는 친구랑 시간을 보내려고 해요.",
+    "이번 주말에는 가족이랑 시간을 보내야 해요.",
+    "다음 주말에는 가족이랑 시간을 보내야 해요.",
+    "이번 주말에는 친구랑 시간을 보내야 해요."
+  ],
+  "G073.jpg": [
+    "요즘은 밖에서 먹는 것보다 집에서 요리하는 게 더 좋아요.",
+    "저는 식당에서 먹는 것보다 집에서 요리하는 게 더 좋아요.",
+    "요즘은 식당에서 먹는 것보다 집에서 요리하는 게 더 좋아요.",
+    "저는 밖에서 먹는 것보다 집에서 요리하는 게 더 편해요.",
+    "요즘은 밖에서 먹는 것보다 집에서 요리하는 게 더 편해요.",
+    "저는 식당에서 먹는 것보다 집에서 요리하는 게 더 편해요."
+  ],
+  "G074.jpg": [
+    "생각보다 시간이 좀 남았는데 커피 한잔할까요?",
+    "아직 시간이 많이 남았는데 커피 한잔할까요?",
+    "생각보다 시간이 많이 남았는데 커피 한잔할까요?",
+    "아직 시간이 좀 남았는데 커피 한잔할래요?",
+    "생각보다 시간이 좀 남았는데 커피 한잔할래요?",
+    "아직 시간이 많이 남았는데 커피 한잔할래요?"
+  ],
+  "G075.jpg": [
+    "무슨 문제 있나요? 오늘 좀 피곤해 보여요.",
+    "무슨 일 있나요? 요즘 좀 피곤해 보여요.",
+    "무슨 문제 있나요? 요즘 좀 피곤해 보여요.",
+    "무슨 일 있나요? 오늘 좀 힘들어 보여요.",
+    "무슨 문제 있나요? 오늘 좀 힘들어 보여요.",
+    "무슨 일 있나요? 요즘 좀 힘들어 보여요."
+  ],
+  "G076.jpg": [
+    "이번 주에 여행을 가기로 해서 요즘 준비하고 있어요.",
+    "다음 주에 출장을 가기로 해서 요즘 준비하고 있어요.",
+    "이번 주에 출장을 가기로 해서 요즘 준비하고 있어요.",
+    "다음 주에 여행을 가기로 해서 미리 준비하고 있어요.",
+    "이번 주에 여행을 가기로 해서 미리 준비하고 있어요.",
+    "다음 주에 출장을 가기로 해서 미리 준비하고 있어요."
+  ],
+  "G077.jpg": [
+    "아무리 피곤해도 아침은 꼭 먹으려고 해요.",
+    "아무리 바빠도 점심은 꼭 먹으려고 해요.",
+    "아무리 피곤해도 점심은 꼭 먹으려고 해요.",
+    "아무리 바빠도 아침은 제대로 먹으려고 해요.",
+    "아무리 피곤해도 아침은 제대로 먹으려고 해요.",
+    "아무리 바빠도 점심은 제대로 먹으려고 해요."
+  ],
+  "G078.jpg": [
+    "지난밤에 친구랑 이야기하다가 시간 가는 줄도 몰랐어요.",
+    "어제 동생이랑 이야기하다가 시간 가는 줄도 몰랐어요.",
+    "지난밤에 동생이랑 이야기하다가 시간 가는 줄도 몰랐어요.",
+    "어제 친구랑 통화하다가 시간 가는 줄도 몰랐어요.",
+    "지난밤에 친구랑 통화하다가 시간 가는 줄도 몰랐어요.",
+    "어제 동생이랑 통화하다가 시간 가는 줄도 몰랐어요."
+  ],
+  "G079.jpg": [
+    "운동하지 마세요. 아직 몸이 완전히 회복되지 않았잖아요.",
+    "무리하지 마세요. 아직 몸이 충분히 회복되지 않았잖아요.",
+    "운동하지 마세요. 아직 몸이 충분히 회복되지 않았잖아요.",
+    "무리하지 마세요. 아직 몸이 완전히 회복되지 않았거든요.",
+    "운동하지 마세요. 아직 몸이 완전히 회복되지 않았거든요.",
+    "무리하지 마세요. 아직 몸이 충분히 회복되지 않았거든요."
   ]
 };

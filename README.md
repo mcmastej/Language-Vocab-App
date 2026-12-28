@@ -1,3 +1,11 @@
+# V12.3.0 Korean Memory Game — Grammar Stack 8
+
+Adds Grammar Stack 8 (G070–G079) to both Reading/Listening and Speaking/Writing, with ten approved scenes, translations, breakdowns and grammar notes and 60 new close distractors. Totals: eight stacks, 80 Grammar cards and 480 distractors. Six distractors per card, three randomly selected plus the correct sentence, shuffled into four choices. All established scoring, memory intervals, corrective review, missed-card-first restart, and ten-card completion behavior remain unchanged. The tested V12.2.1 audio startup adjustments remain in place. All previous cards, distractors and images remain unchanged; Vocab remains hidden.
+
+Deployment from V12.2.1: extract this update-only ZIP and upload its contents to the GitHub Pages repository root. Replace app.js, grammar.js, index.html and README.md, and add G070.jpg–G079.jpg. Each new JPEG is exactly 600 × 600 pixels, exported from the approved Stack 8 collage. Preserve existing assets and other files.
+
+## Previous release: V12.2.1
+
 # V12.2.1 Korean Memory Game — Grammar audio startup adjustment
 
 Addresses intermittent clipping of the beginning of Grammar audio prompts. Grammar no longer cancels an idle speech-synthesis session immediately before speaking. If active speech must be cancelled, the next Grammar utterance waits for a 300 ms settling interval. Automatic subsequent-card prompts allow an additional minimum 180 ms preparation interval. A first-card prompt still begins directly in the user interaction when the speech engine is idle, preserving browser audio activation. Abandoned or superseded audio requests are ignored. Corrective replay uses the same startup protection.
